@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des auteurs</title>
+  <style>
+    :root{
+      --bg:#0f172a;        /* arriére-plan sombre agréable */
+      --card:#111827;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#6366f1;    /* violet doux pour les liens/boutons */
+      --chip:#1f2937;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:32px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,
+      Noto Sans,sans-serif; background:var(--bg); color:var(--text);
+    }
+    .container{max-width:920px; margin:0 auto}
+    h1{margin:0 0 8px 0; font-size:28px}
+    .stats{display:flex; gap:16px; margin:8px 0 24px 0; flex-wrap:wrap}
+    .stat{background:var(--chip); padding:10px 14px; border-radius:999px; font-size:14px; color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid #1f2937;
+      border-radius:16px;
+      padding:16px;
+      display:flex; gap:14px; align-items:flex-start;
+      box-shadow:0 4px 20px rgb(0 0 0 / 0.25);
+    }
+    .avatar{
+      width:72px; height:72px; border-radius:12px; object-fit:cover; flex:0 0 72px;
+      filter:grayscale(10%);
+    }
+    .name{
+      font-weight:700; letter-spacing:.4px; margin:0; text-transform:uppercase;
+    }
+    .email{margin:4px 0 8px 0; font-size:14px; color:var(--muted)}
+    .books{font-size:14px; margin-bottom:12px}
+    .btn{
+      display:inline-block; padding:8px 12px; border-radius:10px; text-decoration:none;
+      background:var(--accent); color:white; font-weight:600; font-size:14px;
+      transition:transform .08s ease;
+    }
+    .btn:active{transform:scale(.98)}
+    /* message vide */
+    .empty{
+      padding:28px; background:#0b1220; border:1px dashed #334155; border-radius:14px; color:var(--muted)
+    }
+    a{color:#c7d2fe}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Liste des auteurs</h1>
+
+  {% if authors is defined and authors is not empty %}
+    <div class="stats">
+      <span class="stat">Nombre d'auteurs : <strong>{{ authors|length }}</strong></span>
+
+      {# Total livres (compatible partout) #}
+      {% set total = 0 %}
+      {% for a in authors %}
+        {% set total = total + a.nb_books %}
+      {% endfor %}
+      <span class="stat">Total livres : <strong>{{ total }}</strong></span>
+    </div>
+
+    <div class="grid">
+      {% for author in authors %}
+        <article class="card">
+          <img class="avatar" src="{{ author.picture }}" alt="{{ author.username }}">
+          <div>
+            <h2 class="name">{{ author.username }}</h2>
+            <div class="email">
+              <a href="mailto:{{ author.email }}">{{ author.email }}</a>
+            </div>
+            <div class="books">{{ author.nb_books }} livres</div>
+            <a class="btn" href="{{ path('author_details', {id: author.id}) }}">Détails</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">Aucun auteur disponible.</div>
+  {% endif %}
+</div>
+</body>
+</html>
