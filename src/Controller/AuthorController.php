@@ -25,7 +25,7 @@ class AuthorController extends AbstractController
             ['id'=>3, 'picture'=>'/images/Taha-Hussein.jpg','username'=>'Taha Hussein', 'email'=>'taha.hussein@gmail.com','nb_books'=>300]
         ];
 
-        return $this->render('list.html.twig', [
+        return $this->render('author/list.html.twig', [
             'authors' => $authors
         ]);
     }
@@ -41,7 +41,7 @@ class AuthorController extends AbstractController
 
         $author = $authors[$id] ?? null;
 
-        return $this->render('showAuthor.html.twig', [
+        return $this->render('author/showAuthor.html.twig', [
             'author' => $author
         ]);
     }

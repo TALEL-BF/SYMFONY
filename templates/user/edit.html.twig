@@ -1,0 +1,3 @@
+<h1>Modifier l’utilisateur #{{ user.id }}</h1>
+{% include 'user/_form.html.twig' with { form: form, button_label: 'Enregistrer' } %}
+<p><a href="{{ path('list_user') }}">← Retour</a></p>
