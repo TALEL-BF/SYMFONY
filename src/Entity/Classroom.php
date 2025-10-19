@@ -15,14 +15,11 @@ class Classroom
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $ref = null;
-
-    #[ORM\Column(length: 255)]
-    private ?string $name = null;
-
     #[ORM\Column]
-    private ?\DateTimeImmutable $create_AT = null;
+    private ?int $ref = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $nom = null;
 
     /**
      * @var Collection<int, User>
@@ -40,38 +37,26 @@ class Classroom
         return $this->id;
     }
 
-    public function getRef(): ?string
+    public function getRef(): ?int
     {
         return $this->ref;
     }
 
-    public function setRef(string $ref): static
+    public function setRef(int $ref): static
     {
         $this->ref = $ref;
 
         return $this;
     }
 
-    public function getName(): ?string
+    public function getNom(): ?string
     {
-        return $this->name;
+        return $this->nom;
     }
 
-    public function setName(string $name): static
+    public function setNom(string $nom): static
     {
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getCreateAT(): ?\DateTimeImmutable
-    {
-        return $this->create_AT;
-    }
-
-    public function setCreateAT(\DateTimeImmutable $create_AT): static
-    {
-        $this->create_AT = $create_AT;
+        $this->nom = $nom;
 
         return $this;
     }

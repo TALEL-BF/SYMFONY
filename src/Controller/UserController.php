@@ -24,32 +24,38 @@ final class UserController extends AbstractController
     //CRUD AJOUTER
 
     #[Route('/addUser', name: 'addUser')]
-    public function addUser(ManagerRegistry $mr): Response
+    public function addUser(ManagerRegistry $mr, Request $req): Response
     {
         $user = new User();
-        $user->setName("jhani");
-        $user->setAge(28);
-        $user->setEmail("jhan@gmail.com");
-        $em=$mr->getManager();
-        $em->persist($user);
-        $em->flush();
-        return $this->redirectToRoute('list_user');
+        $form = $this->createForm(UserType::class, $user);
+        $form->handleRequest($req);
+        if($form->isSubmitted()){
+            $em=$mr->getManager();
+            $em->persist($user);
+            $em->flush();
+            return $this->redirectToRoute('list_user');
+        }
+        return $this->render('user/new.html.twig', [
+            'formUser' => $form->createView()
+        ]);
     }
 
 
     //UPDATE
 
     #[Route('/updateUser/{id}', name: 'updateUser')]
-    public function updateUser(ManagerRegistry $mr,$id, UserRepository $repo): Response {
+    public function updateUser(ManagerRegistry $mr,$id, UserRepository $repo, Request $req): Response {
         $user = $repo->find($id);
-        $user->setName("julie");
-        $user->setAge(25);
-        $user->setEmail("julie@esprit.com");
-        $em=$mr->getManager();
-        $em->persist($user);
-        $em->flush();
-        return $this->redirectToRoute('list_user');
-
+        $form = $this->createForm(UserType::class, $user);
+        $form->handleRequest($req);
+        if($form->isSubmitted()){
+            $em=$mr->getManager();
+            $em->flush();
+            return $this->redirectToRoute('list_user');
+        }
+        return $this->render('user/edit.html.twig', [
+            'formUser' => $form->createView()
+        ]);
     }
 
     //DELITE

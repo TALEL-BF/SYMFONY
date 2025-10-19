@@ -4,7 +4,6 @@ namespace App\Entity;
 
 use App\Repository\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
-use App\Entity\Classroom; // <-- importe la classe avec la bonne casse
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 class User
@@ -15,32 +14,57 @@ class User
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $name = null;
+    private ?string $nom = null;
 
     #[ORM\Column]
     private ?int $age = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $email = null;
+    private ?string $mail = null;
 
     #[ORM\ManyToOne(inversedBy: 'users')]
     private ?Classroom $classroom = null;
 
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
+    public function getNom(): ?string
+    {
+        return $this->nom;
+    }
 
+    public function setNom(string $nom): static
+    {
+        $this->nom = $nom;
 
-    // --- getters/setters ---
+        return $this;
+    }
 
-    public function getId(): ?int { return $this->id; }
+    public function getAge(): ?int
+    {
+        return $this->age;
+    }
 
-    public function getName(): ?string { return $this->name; }
-    public function setName(string $name): static { $this->name = $name; return $this; }
+    public function setAge(int $age): static
+    {
+        $this->age = $age;
 
-    public function getAge(): ?int { return $this->age; }
-    public function setAge(int $age): static { $this->age = $age; return $this; }
+        return $this;
+    }
 
-    public function getEmail(): ?string { return $this->email; }
-    public function setEmail(string $email): static { $this->email = $email; return $this; }
+    public function getMail(): ?string
+    {
+        return $this->mail;
+    }
+
+    public function setMail(string $mail): static
+    {
+        $this->mail = $mail;
+
+        return $this;
+    }
 
     public function getClassroom(): ?Classroom
     {
@@ -53,9 +77,4 @@ class User
 
         return $this;
     }
-
-
-
-
-
 }

@@ -1,3 +1,17 @@
-<h1>Modifier l’utilisateur #{{ user.id }}</h1>
-{% include 'user/_form.html.twig' with { form: form, button_label: 'Enregistrer' } %}
-<p><a href="{{ path('list_user') }}">← Retour</a></p>
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h2>Modifier l'utilisateur</h2>
+
+  {% if formUser is defined %}
+    {{ form_start(formUser) }}
+      {{ form_widget(formUser) }}
+      <button type="submit">Mettre à jour</button>
+    {{ form_end(formUser) }}
+  {% else %}
+    {{ form_start(form) }}
+      {{ form_widget(form) }}
+      <button type="submit">Mettre à jour</button>
+    {{ form_end(form) }}
+  {% endif %}
+{% endblock %}

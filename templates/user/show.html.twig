@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détails utilisateur{% endblock %}
+
+{% block body %}
+<h2>{{ user.nom }}</h2>
+<ul>
+  <li>Âge : {{ user.age }}</li>
+  <li>Mail : {{ user.mail }}</li>
+  <li>Classroom : {{ user.classroom ? user.classroom.nom : '—' }}</li>
+</ul>
+
+<p>
+  <a href="{{ path('updateUser', {id: user.id}) }}">Modifier</a> |
+  <a href="{{ path('list_user') }}">← Retour à la liste</a>
+</p>
+{% endblock %}

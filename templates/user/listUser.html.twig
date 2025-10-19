@@ -1,118 +1,40 @@
-{# templates/user/listUser.html.twig #}
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Utilisateurs</title>
-  <style>
-    :root{
-      --bg:#0b1220;        /* fond luxe sombre */
-      --panel:#0f172a;     /* cartes/tables */
-      --muted:#94a3b8;     /* texte secondaire */
-      --text:#e5e7eb;      /* texte principal */
-      --line:#1e293b;      /* bordures */
-      --accent:#7c3aed;    /* violet premium */
-      --accent-2:#22d3ee;  /* cyan détail */
-      --danger:#ef4444;
-      --ok:#10b981;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0; background:var(--bg); color:var(--text); font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif}
-    .wrap{max-width:1080px; margin:32px auto; padding:0 16px}
-    .header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px}
-    h1{font-size:28px; margin:0; letter-spacing:.3px}
-    .badge{
-      background:linear-gradient(135deg, rgba(124,58,237,.25), rgba(34,211,238,.25));
-      border:1px solid rgba(124,58,237,.35);
-      color:#d8b4fe; padding:6px 10px; border-radius:999px; font-size:12px
-    }
-    .toolbar{display:flex; gap:10px; flex-wrap:wrap}
-    .btn{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:10px 12px; border-radius:12px; font-weight:600; font-size:14px;
-      text-decoration:none; border:1px solid var(--line); background:var(--panel); color:var(--text);
-      transition:transform .08s ease, border-color .2s ease, box-shadow .2s ease;
-      box-shadow:0 6px 24px rgba(0,0,0,.25)
-    }
-    .btn:hover{border-color:var(--accent); box-shadow:0 10px 28px rgba(124,58,237,.25)}
-    .btn-primary{background:linear-gradient(135deg, var(--accent), var(--accent-2)); border-color:transparent}
-    .btn-primary:hover{transform:translateY(-1px)}
-    .btn-danger{border-color:rgba(239,68,68,.35); color:#fecaca}
-    .btn-danger:hover{border-color:var(--danger); box-shadow:0 10px 28px rgba(239,68,68,.25)}
-    .panel{background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden}
-    .table{width:100%; border-collapse:collapse}
-    .table th, .table td{padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:middle}
-    .table th{font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
-    .table tr:hover td{background:rgba(124,58,237,.06)}
-    .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; color:#cbd5e1; background:#0b1529; border:1px solid #1f2a44}
-    .muted{color:var(--muted)}
-    .actions{display:flex; gap:8px; flex-wrap:wrap}
-    .a{color:#c7d2fe; text-decoration:none}
-    .a:hover{text-decoration:underline}
-    .empty{padding:22px; text-align:center; color:var(--muted)}
-    /* responsive */
-    @media (max-width:720px){
-      .table thead{display:none}
-      .table tr{display:block}
-      .table td{display:flex; justify-content:space-between; gap:16px}
-      .table td::before{content:attr(data-label); color:var(--muted); text-transform:uppercase; font-size:12px; letter-spacing:.12em}
-    }
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <div class="header">
-    <h1>Liste des utilisateurs</h1>
-    <span class="badge">Admin Panel</span>
-  </div>
+{% extends 'base.html.twig' %}
+{% block title %}Liste des utilisateurs{% endblock %}
 
-  <div class="toolbar">
-    <a class="btn btn-primary" href="{{ path('user_new') }}">➕ Ajouter</a>
+{% block body %}
+<h2>Liste des utilisateurs</h2>
 
-    <a class="btn" href="{{ path('list_user') }}">↻ Rafraîchir</a>
-  </div>
+<p>
+  <a href="{{ path('addUser') }}">➕ Ajouter </a> |
 
-  <div class="panel" style="margin-top:14px;">
-    {% if users is not empty %}
-      <table class="table">
-        <thead>
-          <tr>
-            <th style="width:80px">ID</th>
-            <th>Nom</th>
-            <th style="width:120px">Âge</th>
-            <th>Email</th>
-            <th style="width:260px">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-        {% for u in users %}
-          <tr>
-            <td data-label="ID"><span class="pill">#{{ u.id }}</span></td>
-            <td data-label="Nom" style="font-weight:700; letter-spacing:.2px">{{ u.name }}</td>
-            <td data-label="Âge">{{ u.age }} ans</td>
-            <td data-label="Email"><a class="a" href="mailto:{{ u.email }}">{{ u.email }}</a></td>
-            <td data-label="Actions">
-              <div class="actions">
-                <a class="btn" href="{{ path('show_user', {id: u.id}) }}">👁️ Voir</a>
-<a class="btn" href="{{ path('user_edit', {id: u.id}) }}">✏️ Modifier</a>
-                <a class="btn btn-danger"
-                   href="{{ path('removeUser', {id: u.id}) }}"
-                   onclick="return confirm('Supprimer l’utilisateur #{{ u.id }} ?');">🗑️ Supprimer</a>
-              </div>
-            </td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Nom</th><th>Âge</th><th>Mail</th><th>Classroom</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td><a href="{{ path('show_user', {id: u.id}) }}">{{ u.nom }}</a></td>
+        <td>{{ u.age }}</td>
+        <td>{{ u.mail }}</td>
+        <td>{{ u.classroom ? u.classroom.nom : '—' }}</td>
+        <td>
+          <a href="{{ path('updateUser', {id: u.id}) }}">Modifier</a>
+          |
+          <a href="{{ path('removeUser', {id: u.id}) }}" onclick="return confirm('Supprimer cet utilisateur ?')">
+            Supprimer
+          </a>
+          |
+          
+      </tr>
     {% else %}
-      <div class="empty">Aucun utilisateur enregistré pour le moment.</div>
-    {% endif %}
-  </div>
-
-  <p class="muted" style="margin-top:14px">
-    Total : <strong>{{ users|length }}</strong> utilisateur(s)
-  </p>
-</div>
-</body>
-</html>
+      <tr><td colspan="6">Aucun utilisateur.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

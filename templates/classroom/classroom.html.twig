@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Liste des classes{% endblock %}
+
+{% block body %}
+<h2>Liste des classes</h2>
+
+<p>
+  <a href="{{ path('addClassroom') }}">➕ Ajouter une classe</a>
+</p>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Ref</th><th>Nom</th><th>Nb d'élèves</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for c in result %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.ref }}</td>
+        <td>{{ c.nom }}</td>
+        <td>{{ c.users|length }}</td>
+        <td>
+          <a href="{{ path('addStudentToClassroom', {id: c.id}) }}">+ Ajouter un étudiant</a>
+          {% if c.id is not null %} | <a href="{{ path('editClassroom', {id: c.id}) }}">Modifier</a>{% endif %}
+          | <a href="{{ path('rc', {id: c.id}) }}" onclick="return confirm('Supprimer cette classe ?')">Supprimer</a>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">Aucune classe.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

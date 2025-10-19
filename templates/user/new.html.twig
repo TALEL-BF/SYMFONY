@@ -1,3 +1,11 @@
-<h1>Ajouter un utilisateur</h1>
-{% include 'user/_form.html.twig' with { form: form, button_label: 'Créer' } %}
-<p><a href="{{ path('list_user') }}">← Retour</a></p>
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h2>Ajouter un utilisateur</h2>
+
+  {# ton contrôleur passe 'formUser' #}
+  {{ form_start(formUser) }}
+    {{ form_widget(formUser) }}
+    <button type="submit">Enregistrer</button>
+  {{ form_end(formUser) }}
+{% endblock %}

@@ -1,8 +1,9 @@
-{{ form_start(form) }}
-  {{ form_row(form.name) }}
-  {{ form_row(form.age) }}
-  {{ form_row(form.email) }}
-    {{ form_row(form.classroom) }}  {# ← IMPORTANT #}
-
-  <button class="btn">{{ button_label|default('Enregistrer') }}</button>
-{{ form_end(form) }}
+{# compat: certains contrôleurs passent 'formUser', d'autres 'form' #}
+{% set f = form is defined ? form : formUser %}
+{{ form_start(f) }}
+  {{ form_row(f.nom) }}
+  {{ form_row(f.age) }}
+  {{ form_row(f.mail) }}
+  {{ form_row(f.classroom) }}
+  <button>{{ button_label|default('Enregistrer') }}</button>
+{{ form_end(f) }}

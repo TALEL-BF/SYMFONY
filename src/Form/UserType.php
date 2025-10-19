@@ -14,12 +14,12 @@ class UserType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name')
+            ->add('nom')
             ->add('age')
-            ->add('email')
+            ->add('mail')
             ->add('classroom', EntityType::class, [
                 'class' => Classroom::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
             ])
         ;
     }
@@ -30,8 +30,4 @@ class UserType extends AbstractType
             'data_class' => User::class,
         ]);
     }
-
-
-
-    
 }
